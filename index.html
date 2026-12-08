@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>grab.iti — Tracker Instrument Builder &amp; AUv3 Sampler</title>
+  <meta name="description" content="High-speed sampling workstation for Dirtywave M8, Polyend Tracker, Renoise, FastTracker 2, and Impulse Tracker on iPhone &amp; iPad." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="grab.iti icon" />
+        <span>grab.iti</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html" class="active">TOP</a>
+        <a href="manual.html">MANUAL</a>
+        <a href="support.html">SUPPORT</a>
+        <a href="privacy.html">PRIVACY</a>
+        <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>iOS / iPadOS · STANDALONE + AUv3</span>
+          </div>
+
+          <div data-lang-block="ja">
+            <h1>聴いた瞬間を、<br />トラッカー楽器へ。</h1>
+            <p class="lead">
+              <strong>grab.iti</strong> は Dirtywave M8・Polyend Tracker・Renoise・FastTracker 2・Impulse Tracker に特化した超高速サンプリング・ワークステーションです。<br />
+              マイクや iOS システム音声（ReplayKit）から音をすくい取り、コード化や外部 AUv3 エフェクトを波形に焼き込み、ゼロクロス・ループと Lo-Fi リサンプリングを経てトラッカー専用形式で即座に書き出します。
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="manual.html">ユーザーマニュアルを読む</a>
+              <a class="btn" href="support.html">サポート・FAQ</a>
+            </div>
+          </div>
+
+          <div data-lang-block="en">
+            <h1>FROM FLEETING AUDIO<br />TO TRACKER INSTRUMENT.</h1>
+            <p class="lead">
+              <strong>grab.iti</strong> is a high-speed sampling workstation built for Dirtywave M8, Polyend Tracker, Renoise, FastTracker 2, and Impulse Tracker.<br />
+              Capture audio retrospectively via mic, USB interface, or iOS System Audio (ReplayKit), bake external AUv3 FX and chord voicings into the waveform, sculpt zero-cross loops with vintage bit-depth resampling, and export native tracker formats in seconds.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="manual.html">READ THE MANUAL</a>
+              <a class="btn" href="support.html">SUPPORT &amp; FAQ</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-device">
+          <img src="assets/screenshots/01_grab_ui.png" alt="grab.iti GRAB screen" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>4-STEP WORKFLOW</h2>
+        <div class="cards" data-lang-block="ja">
+          <article class="card">
+            <div class="card-step">01 / GRAB</div>
+            <h3>遡り録音 &amp; システム音声キャプチャ</h3>
+            <p>マイク / USB オーディオ入力に加え、ReplayKit（SYS）で他アプリやブラウザの再生音声を最大 30 秒のリングバッファへ直接取り込み。無音自動フリーズや iOS ショートカットのバックグラウンド確保にも対応。</p>
+          </article>
+          <article class="card">
+            <div class="card-step">02 / PROCESS</div>
+            <h3>コード生成 &amp; 3-Slot AUv3 ラック</h3>
+            <p>端末内の外部 AUv3 エフェクトを最大 3 スロット直列接続し、ネイティブ UI のまま操作して高速オフライン焼き込み。単音から非破壊でコード試聴＆マルチサンプル化も可能。</p>
+          </article>
+          <article class="card">
+            <div class="card-step">03 / EDIT</div>
+            <h3>ゼロクロス・ループ &amp; Lo-Fi DSP</h3>
+            <p>自動ゼロクロススナップ、Forward / Ping-Pong ループ、X-Fade ループ、8/16/32 スライス、8/12/16-bit ＆ サンプルレート変換とリアルタイム RAM 容量算出。</p>
+          </article>
+          <article class="card">
+            <div class="card-step">04 / EXPORT</div>
+            <h3>トラッカー形式へ直接出力</h3>
+            <p>RIFF smpl/cue 付き .WAV、.XI、.ITI、.XRNI、.GRBT に対応。共有シートから iOS「ファイル」アプリや SD カードリーダーへそのまま保存できます。</p>
+          </article>
+        </div>
+
+        <div class="cards" data-lang-block="en">
+          <article class="card">
+            <div class="card-step">01 / GRAB</div>
+            <h3>Retrospective &amp; System Audio Capture</h3>
+            <p>Capture from mic, USB audio interfaces, or iOS System Audio (ReplayKit) with a 30s ring buffer and automatic silence-freeze—plus Hold REC and silent Background Grab via iOS Shortcuts.</p>
+          </article>
+          <article class="card">
+            <div class="card-step">02 / PROCESS</div>
+            <h3>Chord Resampler &amp; AUv3 Rack</h3>
+            <p>Chain up to 3 external AUv3 effects with full native plugin UI and one-click offline Bake-in (Auto-Tail &amp; Loop X-Fade). Audition chords non-destructively or generate full multi-sample Chord Sets.</p>
+          </article>
+          <article class="card">
+            <div class="card-step">03 / EDIT</div>
+            <h3>Zero-Cross Loop &amp; Vintage DSP</h3>
+            <p>Precision waveform zoom, zero-cross loop snapping, Forward / Ping-Pong / X-Fade loops, transient &amp; grid slicing, plus 8/12/16-bit resampling with live RAM size readout.</p>
+          </article>
+          <article class="card">
+            <div class="card-step">04 / EXPORT</div>
+            <h3>Native Tracker Export</h3>
+            <p>Export .WAV (with RIFF smpl &amp; cue chunks), .XI, .ITI, .XRNI, and .GRBT directly to iOS Files, iCloud Drive, AirDrop, or external SD card readers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>INTERFACE</h2>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="assets/screenshots/01_grab_ui.png" alt="GRAB View" />
+            <figcaption>01 / GRAB — CAPTURE</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/02_process_ui.png" alt="PROCESS View" />
+            <figcaption>02 / PROCESS — CHORD &amp; AUv3</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/03_edit_ui.png" alt="EDIT View" />
+            <figcaption>03 / EDIT — LOOP &amp; LO-FI</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/04_export_ui.png" alt="EXPORT Modal" />
+            <figcaption>04 / EXPORT — TRACKER I/O</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>SUPPORTED FORMATS</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>FORMAT</th>
+                <th>EXT</th>
+                <th>TARGET / DETAILS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RIFF WAV (smpl + cue)</td>
+                <td><code>.wav</code></td>
+                <td>Dirtywave M8, Polyend Tracker, hardware samplers (embedded loop points &amp; slice cues)</td>
+              </tr>
+              <tr>
+                <td>FastTracker 2 Instrument</td>
+                <td><code>.xi</code></td>
+                <td>Single-note, voiced chord, or full multi-sample Chord Set with loop &amp; envelope metadata</td>
+              </tr>
+              <tr>
+                <td>Impulse Tracker Instrument</td>
+                <td><code>.iti</code></td>
+                <td>NNA settings, envelopes, pitch loop, and multi-sample keyzone mapping</td>
+              </tr>
+              <tr>
+                <td>Renoise Instrument</td>
+                <td><code>.xrni</code></td>
+                <td>Instrument.xml + Samples/*.wav archive with slice markers and keyzones</td>
+              </tr>
+              <tr>
+                <td>grab.iti Session</td>
+                <td><code>.grbt</code></td>
+                <td>Lossless 32-bit float raw buffer + full project state for later re-editing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; Ca5 · grab.iti</div>
+      <div class="footer-links">
+        <a href="manual.html">Manual</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

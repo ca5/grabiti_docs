@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — grab.iti</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="grab.iti icon" />
+        <span>grab.iti</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">TOP</a>
+        <a href="manual.html">MANUAL</a>
+        <a href="support.html" class="active">SUPPORT</a>
+        <a href="privacy.html">PRIVACY</a>
+        <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section prose">
+      <div data-lang-block="ja">
+        <h1>SUPPORT &amp; FAQ</h1>
+        <p class="lead">grab.iti の動作環境、よくある質問、不具合報告・お問い合わせ先のご案内です。</p>
+
+        <h2>動作環境</h2>
+        <ul>
+          <li><strong>対応 OS:</strong> iOS 16.0 以降 / iPadOS 16.0 以降</li>
+          <li><strong>対応フォーマット:</strong> Standalone アプリ、AUv3 Instrument Extension（<code>Ca5: grab.iti</code>）、ReplayKit Broadcast Extension（<code>grab.iti Audio</code>）</li>
+          <li><strong>外部機器:</strong> クラスコンプライアント USB オーディオインターフェース / 外部 SD カードリーダー対応</li>
+        </ul>
+
+        <h2>よくある質問（FAQ）</h2>
+        <h3>Q. マイク録音で音が入らない</h3>
+        <p>iOS の「設定」→「プライバシーとセキュリティ」→「マイク」で <strong>grab.iti</strong> がオンになっているかご確認ください。外部オーディオインターフェース接続時はインターフェース側の入力ゲインもご確認ください。</p>
+
+        <h3>Q. システム音声（SYS）のキャプチャ方法と、アプリ切り替え時に再生が止まる場合の対処</h3>
+        <p><code>GRAB</code> タブで <code>SYS</code> を選び、<code>▶ START SYS CAPTURE</code> から <strong>grab.iti Audio</strong> の配信を開始してください。他アプリで音声を再生すると最大 30 秒のリングバッファに取り込まれ、無音になると自動的にバッファがフリーズ（保持）されるため、アプリ切り替えで再生が止まるアプリからでも grab.iti に戻ってそのまま <code>GRAB</code> できます。また、iOS ショートカットの <code>Background Grab</code> を背面タップ等に割り当てると、画面を切り替えずに即確保できます。</p>
+
+        <h3>Q. 書き出した WAV を Dirtywave M8 / Polyend Tracker でループ再生したい</h3>
+        <p><code>EDIT</code> タブでループモード（Forward / Ping-Pong）を有効にしてから <code>.WAV</code> で書き出すと、RIFF <code>smpl</code> チャンク（ループ開始・終了点）と <code>cue</code> チャンク（スライス位置）が自動埋め込みされます。</p>
+
+        <h3>Q. AUv3 エフェクトが一覧に表示されない</h3>
+        <p>iOS に AUv3 対応エフェクトアプリ（<code>kAudioUnitType_Effect</code> / <code>MusicEffect</code>）がインストールされている必要があります。新しくプラグインをインストールした直後は一度そのアプリを起動してから grab.iti へ戻ると認識されます。</p>
+
+        <h3>Q. 別の DAW から grab.iti を AUv3 として使いたい</h3>
+        <p>AUM・GarageBand・Logic Pro for iPad などのホストアプリで、Audio Unit Instrument 一覧から <code>Ca5: grab.iti</code> を選択してください。</p>
+
+        <h2>お問い合わせ・不具合報告</h2>
+        <div class="callout">
+          不具合のご報告・機能リクエスト・ご質問は GitHub Issues またはメールにて受け付けています。<br /><br />
+          ・<strong>GitHub Issues:</strong> <a href="https://github.com/ca5/grab.iti/issues" target="_blank" rel="noopener">https://github.com/ca5/grab.iti/issues</a><br />
+          ・<strong>メール:</strong> <a href="mailto:ca54makske@gmail.com">ca54makske@gmail.com</a>
+        </div>
+      </div>
+
+      <div data-lang-block="en">
+        <h1>SUPPORT &amp; FAQ</h1>
+        <p class="lead">System requirements, troubleshooting tips, and contact channels for grab.iti.</p>
+
+        <h2>System Requirements</h2>
+        <ul>
+          <li><strong>OS:</strong> iOS 16.0+ / iPadOS 16.0+</li>
+          <li><strong>Extensions Included:</strong> Standalone App, AUv3 Instrument Extension (<code>Ca5: grab.iti</code>), and ReplayKit Broadcast Extension (<code>grab.iti Audio</code>)</li>
+          <li><strong>Hardware:</strong> Supports class-compliant USB audio interfaces and external SD card readers via iOS Files</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <h3>Q. Microphone input is silent</h3>
+        <p>Open iOS <strong>Settings → Privacy &amp; Security → Microphone</strong> and ensure access is enabled for <strong>grab.iti</strong>. If using a USB audio interface, verify its hardware gain and routing.</p>
+
+        <h3>Q. How does System Audio (SYS) capture work with apps that pause in the background?</h3>
+        <p>Select <code>SYS</code> in the <code>GRAB</code> tab, tap <code>▶ START SYS CAPTURE</code>, and start broadcasting to <strong>grab.iti Audio</strong>. Audio from other apps fills a 30-second ring buffer that automatically freezes on silence—so even if a source app pauses when you switch back to grab.iti, the audio stays held and ready to <code>GRAB</code>. You can also assign the <code>Background Grab</code> Shortcut to Back Tap or the Action Button to capture without switching apps.</p>
+
+        <h3>Q. How do I export loop points for Dirtywave M8 or Polyend Tracker?</h3>
+        <p>Enable Loop Mode (Forward or Ping-Pong) in the <code>EDIT</code> tab before exporting as <code>.WAV</code>. grab.iti automatically embeds RIFF <code>smpl</code> loop points and <code>cue</code> slice markers.</p>
+
+        <h3>Q. Installed AUv3 effects do not appear in the rack</h3>
+        <p>Make sure the third-party app provides an AUv3 Audio Effect extension. Launching a newly installed AUv3 app once helps iOS register its Audio Unit component.</p>
+
+        <h3>Q. How do I load grab.iti inside another DAW?</h3>
+        <p>In AUM, GarageBand, Logic Pro for iPad, or any AUv3 host, add an Audio Unit Instrument and select <strong><code>Ca5: grab.iti</code></strong>.</p>
+
+        <h2>Contact &amp; Bug Reports</h2>
+        <div class="callout">
+          For bug reports, feature requests, or support inquiries:<br /><br />
+          • <strong>GitHub Issues:</strong> <a href="https://github.com/ca5/grab.iti/issues" target="_blank" rel="noopener">https://github.com/ca5/grab.iti/issues</a><br />
+          • <strong>Email:</strong> <a href="mailto:ca54makske@gmail.com">ca54makske@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; Ca5 · grab.iti</div>
+      <div class="footer-links">
+        <a href="index.html">Top</a>
+        <a href="manual.html">Manual</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

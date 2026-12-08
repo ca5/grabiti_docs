@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual — grab.iti</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="grab.iti icon" />
+        <span>grab.iti</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">TOP</a>
+        <a href="manual.html" class="active">MANUAL</a>
+        <a href="support.html">SUPPORT</a>
+        <a href="privacy.html">PRIVACY</a>
+        <button type="button" class="lang-btn" data-lang-toggle>EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section prose">
+      <div data-lang-block="ja">
+        <h1>USER MANUAL</h1>
+        <p class="lead">grab.iti の基本ワークフロー（1. GRAB → 2. PROCESS → 3. EDIT → EXPORT）および AUv3・iOS ショートカット連携の操作ガイドです。</p>
+
+        <h2>1. GRAB（キャプチャ）</h2>
+        <ul>
+          <li><strong>入力ソース選択（<code>MIC</code> / <code>SYS</code>）:</strong> 内蔵マイク／USB オーディオインターフェース（<code>MIC</code>）と、iOS ReplayKit によるシステム音声キャプチャ（<code>SYS</code>）を切り替えられます。入力ゲインと <code>NORM</code>（録音後の自動ノーマライズ）も調整可能です。</li>
+          <li><strong>システム音声キャプチャ（<code>SYS</code> / ReplayKit）:</strong> <code>SYS</code> を選択して <code>▶ START SYS CAPTURE</code> をタップし、表示されるブロードキャストピッカーから <strong>grab.iti Audio</strong> で配信を開始します。Safari や他アプリで再生した音声が端末内のみで 30 秒リングバッファへ取り込まれます。</li>
+          <li><strong>無音自動フリーズ（Silence Freeze）:</strong> <code>SYS</code> モードでは音が止まった瞬間にリングバッファの書き込みを自動一時停止して直前の音声を保持します。アプリ切り替え時に再生が止まるアプリからでも、戻ってきてそのまま <code>GRAB</code> できます。</li>
+          <li><strong>GRAB LAST 2s / 4s / 8s / 30s:</strong> 常時稼働しているリングバッファから、直前の指定秒数を遡って波形へ取り込みます（<code>MIC</code> は最大 8 秒、<code>SYS</code> は最大 30 秒）。</li>
+          <li><strong>HOLD REC:</strong> ボタンを押している間だけ録音し、指を離した瞬間に録音確定＆波形展開します。</li>
+          <li><strong>ファイル読み込み:</strong> ヘッダーのインポートボタンから端末内・iCloud Drive の WAV / AIFF / MP3 / M4A / <code>.grbt</code> セッションを読み込めます。</li>
+        </ul>
+
+        <h2>2. PROCESS（コード生成 &amp; AUv3 ラック）</h2>
+        <ul>
+          <li><strong>AUv3 エフェクトラック（最大 3 スロット）:</strong> <code>+ SELECT AUV3</code> をタップして端末にインストールされている外部 AUv3 エフェクトを選択します。<code>GUI</code> ボタンでプラグイン固有の操作画面を開き、スロットごとに Bypass・Dry/Wet を調整できます。</li>
+          <li><strong>非破壊コードリサンプラー:</strong> コードパッド（<code>Maj</code>, <code>Min</code>, <code>7</code>, <code>Min7</code>, <code>Maj7</code>, <code>Min9</code>, <code>Sus2</code>, <code>Sus4</code>, <code>Dim</code>, <code>Aug</code> 等）をタップすると、原音を破壊せずにポリフォニック試聴できます。<code>Inversion</code>・<code>Drop-2</code>・<code>Pre-Bake HPF</code> でトラッカー上でも濁らないボイシングに調整できます。</li>
+          <li><strong>BAKE（焼き込み） &amp; RESTORE RAW:</strong> <code>BAKE</code> で現在のコードと AUv3 チェーンを高速オフラインレンダリングして波形へ焼き込みます（残響テール自動処理・ループ維持 X-Fade 対応）。原音は保護されており、いつでも <code>RESTORE RAW</code> で取り込み直後へ戻せます。</li>
+        </ul>
+
+        <h2>3. EDIT（波形編集・ループ・Lo-Fi DSP）</h2>
+        <ul>
+          <li><strong>波形ズーム ＆ トリム:</strong> ピンチ操作やハンドルドラッグで開始点・終了点・ループ区間を調整します。ミニ波形ストリップの <code>AUTO-TRIM</code> で先頭・末尾の無音を自動カットできます。</li>
+          <li><strong>ループエディタ:</strong> <code>OFF</code> / <code>FORWARD</code> / <code>PING-PONG</code> の切り替え、ゼロクロス自動スナップ、クリックノイズを抑える X-Fade ループ生成に対応。</li>
+          <li><strong>スライサー:</strong> トランジェント検出または 8 / 16 / 32 等分割グリッドでスライスマーカーを配置できます。</li>
+          <li><strong>ビンテージリサンプラー:</strong> Bit Depth（<code>16-bit</code> / <code>12-bit</code> / <code>8-bit</code>）と Sample Rate（<code>44.1kHz</code> / <code>22.05kHz</code> / <code>11.025kHz</code>）を選択可能。下部のステータスバーでトラッカー向け RAM 消費サイズ（KB）を常時確認できます。</li>
+        </ul>
+
+        <h2>4. EXPORT（書き出し）</h2>
+        <p>ヘッダー右上の <code>EXPORT</code> から書き出しモーダルを開きます。</p>
+        <ul>
+          <li><strong>RAW SINGLE NOTE:</strong> 単音サンプルとして書き出し。</li>
+          <li><strong>CURRENT VOICED CHORD:</strong> 選択中のコードボイシングをバウンスして書き出し。</li>
+          <li><strong>FULL CHORD SET (MULTI-SAMPLE):</strong> 主要コードを各ノートに自動マッピングしたマルチサンプル・インストゥルメント（<code>.xi</code> / <code>.iti</code> / <code>.xrni</code>）を一括生成。</li>
+          <li><strong>対応フォーマット:</strong> <code>.wav</code>（RIFF smpl/cue 埋め込み）、<code>.xi</code>、<code>.iti</code>、<code>.xrni</code>、<code>.grbt</code>（セッション保存）。共有シートから「ファイル」アプリや SD カードへ直接保存できます。</li>
+        </ul>
+
+        <h2>5. AUv3 プラグインとしての利用</h2>
+        <p>grab.iti は AUv3 インストゥルメント拡張を内蔵しています。AUM・GarageBand・Logic Pro for iPad などの AUv3 ホストアプリでインストゥルメント一覧を開き、<strong><code>Ca5: grab.iti</code></strong> を選択して読み込んでください。</p>
+
+        <h2>6. iOS ショートカット &amp; URL スキーム</h2>
+        <div class="callout">
+          <strong>AppIntents（ショートカットアプリ対応アクション）:</strong><br />
+          ・<code>Grab Audio</code>（アプリを開いて指定秒数を即キャプチャ）<br />
+          ・<code>Background Grab</code>（他アプリを再生したまま、画面を切り替えずにバックグラウンドで即キャプチャ）<br />
+          ・<code>Record Audio</code> / <code>Stop Recording</code>（録音開始・停止）<br /><br />
+          <strong>URL スキーム:</strong> <code>grabiti://grab?seconds=4</code> / <code>grabiti://rec</code> / <code>grabiti://stop</code>
+        </div>
+        <p>iPhone の「背面タップ」やアクションボタンに <code>Background Grab</code> ショートカットを割り当てると、他アプリを再生したまま画面を切り替えずにリングバッファの音声をその場で確定できます。</p>
+      </div>
+
+      <div data-lang-block="en">
+        <h1>USER MANUAL</h1>
+        <p class="lead">Complete guide to the grab.iti 4-step workflow (1. GRAB → 2. PROCESS → 3. EDIT → EXPORT), AUv3 plugin hosting, and iOS Shortcuts automation.</p>
+
+        <h2>1. GRAB (Capture)</h2>
+        <ul>
+          <li><strong>Input Source (<code>MIC</code> / <code>SYS</code>):</strong> Switch between Mic / USB Audio Interface (<code>MIC</code>) and iOS ReplayKit System Audio Capture (<code>SYS</code>), with adjustable input gain and <code>NORM</code> (auto-normalize).</li>
+          <li><strong>System Audio Capture (<code>SYS</code> / ReplayKit):</strong> Select <code>SYS</code>, tap <code>▶ START SYS CAPTURE</code>, and start broadcasting to <strong>grab.iti Audio</strong> in the system picker. Audio playing in Safari or other apps is routed locally on-device into a 30-second ring buffer.</li>
+          <li><strong>Automatic Silence Freeze:</strong> In <code>SYS</code> mode, the ring buffer automatically freezes when audio stops—preserving the last captured phrase even if the source app pauses when you switch back to grab.iti.</li>
+          <li><strong>GRAB LAST 2s / 4s / 8s / 30s:</strong> Pull audio that just played straight from the retrospective ring buffer (up to 8s in <code>MIC</code> mode, up to 30s in <code>SYS</code> mode).</li>
+          <li><strong>HOLD REC:</strong> Press and hold to record; release to immediately stop and load the captured waveform.</li>
+          <li><strong>File Import:</strong> Tap the Import icon in the header to load WAV / AIFF / MP3 / M4A files or <code>.grbt</code> sessions from iOS Files.</li>
+        </ul>
+
+        <h2>2. PROCESS (Chord Resampler &amp; AUv3 Rack)</h2>
+        <ul>
+          <li><strong>3-Slot Serial AUv3 FX Rack:</strong> Tap <code>+ SELECT AUV3</code> to insert installed AUv3 effects. Tap <code>GUI</code> to open the plugin's native interface, and control per-slot Bypass and Dry/Wet mix.</li>
+          <li><strong>Non-Destructive Chord Resampler:</strong> Tap any chord pad (<code>Maj</code>, <code>Min</code>, <code>7</code>, <code>Min7</code>, <code>Maj7</code>, <code>Min9</code>, <code>Sus2</code>, <code>Sus4</code>, <code>Dim</code>, <code>Aug</code>, etc.) to audition polyphonic voicings live without altering your raw audio. Adjust <code>Inversion</code>, <code>Drop-2</code>, and <code>Pre-Bake HPF</code>.</li>
+          <li><strong>BAKE &amp; RESTORE RAW:</strong> Tap <code>BAKE</code> for fast offline rendering with automatic reverb tail handling and loop-preserving crossfades. Your original raw capture is always protected and can be restored via <code>RESTORE RAW</code>.</li>
+        </ul>
+
+        <h2>3. EDIT (Waveform, Loop &amp; Lo-Fi DSP)</h2>
+        <ul>
+          <li><strong>Zoom &amp; Trim:</strong> Pinch to zoom and drag start/end/loop handles. Use <code>AUTO-TRIM</code> on the mini waveform strip to strip leading/trailing silence.</li>
+          <li><strong>Loop Editor:</strong> Switch between <code>OFF</code>, <code>FORWARD</code>, and <code>PING-PONG</code> modes with zero-cross snapping and X-Fade loop smoothing.</li>
+          <li><strong>Slicer:</strong> Detect transients automatically or slice into 8 / 16 / 32 equal grid divisions.</li>
+          <li><strong>Vintage Resampler:</strong> Choose Bit Depth (<code>16-bit</code> / <code>12-bit</code> / <code>8-bit</code>) and Sample Rate (<code>44.1kHz</code> / <code>22.05kHz</code> / <code>11.025kHz</code>) while monitoring exact tracker RAM footprint (KB) in the status bar.</li>
+        </ul>
+
+        <h2>4. EXPORT</h2>
+        <p>Tap <code>EXPORT</code> in the top-right bar to open the export modal.</p>
+        <ul>
+          <li><strong>RAW SINGLE NOTE:</strong> Export the single-note sample.</li>
+          <li><strong>CURRENT VOICED CHORD:</strong> Bounce the active chord voicing into a single sample.</li>
+          <li><strong>FULL CHORD SET (MULTI-SAMPLE):</strong> Batch-render major chord types mapped across keys into one <code>.xi</code>, <code>.iti</code>, or <code>.xrni</code> instrument.</li>
+          <li><strong>Formats:</strong> <code>.wav</code> (with embedded RIFF <code>smpl</code> &amp; <code>cue</code> chunks), <code>.xi</code>, <code>.iti</code>, <code>.xrni</code>, and <code>.grbt</code> session files via the standard iOS Share Sheet / Files app.</li>
+        </ul>
+
+        <h2>5. Using grab.iti as an AUv3 Plugin</h2>
+        <p>grab.iti includes an AUv3 Instrument Extension. Inside AUM, GarageBand, Logic Pro for iPad, or other AUv3 hosts, select <strong><code>Ca5: grab.iti</code></strong> from the Audio Unit Instruments list.</p>
+
+        <h2>6. iOS Shortcuts &amp; URL Schemes</h2>
+        <div class="callout">
+          <strong>AppIntents (Shortcuts Actions):</strong><br />
+          • <code>Grab Audio</code> (open grab.iti and capture the last N seconds)<br />
+          • <code>Background Grab</code> (silently capture the buffered audio without leaving the current app)<br />
+          • <code>Record Audio</code> / <code>Stop Recording</code><br /><br />
+          <strong>URL Scheme:</strong> <code>grabiti://grab?seconds=4</code> / <code>grabiti://rec</code> / <code>grabiti://stop</code>
+        </div>
+        <p>Bind <code>Background Grab</code> to iPhone Back Tap or the Action Button to lock in system audio without interrupting playback in another app.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; Ca5 · grab.iti</div>
+      <div class="footer-links">
+        <a href="index.html">Top</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
